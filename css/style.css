@@ -1,0 +1,320 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #1e1e2f;
+  color: #f0f0f0;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: #00bcd4;
+}
+
+h1,
+h2,
+h3 {
+  margin: 10px 0;
+}
+
+section {
+  display: none;
+  margin: 20px;
+  padding: 25px;
+  border-radius: 8px;
+  background: #2c3e50;
+  transition: opacity 0.5s ease-in-out;
+}
+
+section.active {
+  display: block;
+  opacity: 1;
+}
+
+nav {
+  background: #2c3e50;
+  padding: 18px 0;
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+nav a {
+  position: relative;
+  color: #f0f0f0;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 5px 0;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 0;
+  height: 3px;
+  background: #00bcd4;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+nav a:hover {
+  color: #00bcd4;
+  transform: translateY(-2px);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+nav a.active {
+  color: #ffd54f;
+}
+
+nav a.active::after {
+  width: 100%;
+  background: #ffd54f;
+}
+
+#home {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.intro-container {
+  max-width: 700px;
+  margin: auto;
+}
+
+.intro-image img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #00bcd4;
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.intro-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 188, 212, 0.6);
+}
+
+.wave {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin-bottom: 10px;
+}
+
+.highlight {
+  font-weight: bold;
+  color: #ffd54f;
+  margin-bottom: 15px;
+}
+
+.btn-secondary {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  background: #f0f0f0;
+  color: #333;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(0, 188, 212, 0.4);
+}
+
+.fade-message {
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+  font-size: 1.2rem;
+  color: #ffd54f;
+  margin-top: 15px;
+}
+
+.fade-message.show {
+  opacity: 1;
+}
+
+.about-image {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.about-image img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 0;
+  border: 3px solid #00bcd4;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.portfolio-image {
+  margin-top: 25px;
+  text-align: center;
+}
+
+.portfolio-image img {
+  width: 320px;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 3px solid #00bcd4;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.portfolio-image img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 188, 212, 0.6);
+}
+
+.project-caption {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  color: #ffd54f;
+}
+
+form {
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+label {
+  font-weight: bold;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  background: #eee;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+footer {
+  text-align: center;
+  background: #2c3e50;
+  color: white;
+  padding: 15px;
+  margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .portfolio-image img {
+    width: 100%;
+  }
+}
+
+.google-login-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.google-login-wrapper .g_id_signin iframe {
+  height: 42px !important;
+  max-width: 300px !important;
+  border-radius: 6px !important;
+}
+
+/* HAMBURGER MENU - TRANSPARENT, WORKING */
+.menu-toggle {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 50px;
+  height: 50px;
+  font-size: 28px;
+  background: transparent; /* WALANG BACKGROUND */
+  color: #00bcd4; /* kulay ng ☰ */
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.menu-toggle:hover {
+  transform: scale(1.1);
+  color: #ffd54f; /* kulay kapag hover */
+}
+
+/* SIDE NAV */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: -220px;
+  width: 220px;
+  height: 100%;
+  background: #2c3e50;
+  display: flex;
+  flex-direction: column;
+  padding-top: 70px;
+  gap: 20px;
+  transition: left 0.4s ease;
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+#navbar.show {
+  left: 0;
+}
+
+#navbar a {
+  padding: 12px 20px;
+  font-weight: 600;
+  color: #f0f0f0;
+  transition:
+    background 0.3s,
+    color 0.3s;
+  border-radius: 6px;
+}
+
+#navbar a:hover {
+  background: #00bcd4;
+  color: #fff;
+}
